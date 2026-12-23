@@ -5,6 +5,7 @@
   "version": "1.0.0",
   "publisher": "NiButCrazy",
   "license": "MIT",
+  "icon": "assets/logo.png",
   "engines": {
     "vscode": "^1.85.0"
   },
@@ -27,28 +28,45 @@
       {
         "command": "nodeTaskRunner.start",
         "category": "Node Task Runner",
-        "title": "启动 npm 任务",
+        "title": "启动任务",
         "icon": "$(play)"
+      },
+      {
+        "command": "nodeTaskRunner.debug",
+        "category": "Node Task Runner",
+        "title": "调试任务",
+        "icon": "$(debug-alt)"
       },
       {
         "command": "nodeTaskRunner.stop",
         "category": "Node Task Runner",
-        "title": "终止 npm 任务",
+        "title": "终止任务",
         "icon": "$(debug-stop)"
       },
       {
         "command": "nodeTaskRunner.restart",
         "category": "Node Task Runner",
-        "title": "重启 npm 任务",
+        "title": "重启任务",
         "icon": "$(debug-restart)"
+      },
+      {
+        "command": "nodeTaskRunner.configure",
+        "category": "Node Task Runner",
+        "title": "配置默认任务",
+        "icon": "$(gear)"
       }
     ],
     "menus": {
       "editor/title": [
         {
           "command": "nodeTaskRunner.start",
-          "when": "workspaceFolderCount > 0 && !nodeTaskRunner.running",
+          "when": "workspaceFolderCount > 0 && nodeTaskRunner.hasTasks && !nodeTaskRunner.running",
           "group": "navigation@1"
+        },
+        {
+          "command": "nodeTaskRunner.debug",
+          "when": "workspaceFolderCount > 0 && nodeTaskRunner.hasTasks && !nodeTaskRunner.running",
+          "group": "navigation@2"
         },
         {
           "command": "nodeTaskRunner.stop",
@@ -59,6 +77,11 @@
           "command": "nodeTaskRunner.restart",
           "when": "workspaceFolderCount > 0 && nodeTaskRunner.running",
           "group": "navigation@2"
+        },
+        {
+          "command": "nodeTaskRunner.configure",
+          "when": "workspaceFolderCount > 0 && nodeTaskRunner.hasTasks",
+          "group": "navigation@3"
         }
       ]
     }
@@ -69,7 +92,7 @@
     "watch": "tsc -watch -p ./",
     "test": "npm run compile && node --test test/extension.test.js",
     "test:integration": "npm run compile && node test/integration/runTest.js",
-    "package": "vsce package --allow-missing-repository"
+    "package": "vsce package --allow-missing-repository --no-rewrite-relative-links"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
@@ -79,3 +102,4 @@
     "typescript": "^5.9.3"
   }
 }
+
