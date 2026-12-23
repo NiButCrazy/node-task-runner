@@ -666,7 +666,7 @@ function isNpmTask(task: vscode.Task): boolean {
 }
 
 function getTaskLabel(task: vscode.Task): string {
-    return task.source ? `${task.source}: ${task.name}` : task.name;
+    return task.name;
 }
 
 function getScopeLabel(task: vscode.Task): string {

@@ -1025,6 +1025,8 @@ test('配置与运行目标列表像 VS Code 原版任务列表一样展示脚�
     const items = harness.pickCalls[0].items;
     const serveItem = items.find(item => item.label.includes('serve'));
     const buildItem = items.find(item => item.label.includes('build'));
+    assert.equal(serveItem.label, 'serve');
+    assert.equal(buildItem.label, 'build');
     assert.equal(serveItem.detail, 'vp dev --host');
     assert.equal(buildItem.detail, 'tsc -b && vp build');
 
@@ -1086,7 +1088,7 @@ test('package.nls 与 l10n bundle 中英文键一致', () => {
 test('运行时文案支持英文默认与中文 zh-cn', async () => {
     const enHarness = createHarness({ tasks: [createTask('serve')] });
     await configureTask(enHarness, 'serve');
-    assert.equal(enHarness.messages.info[0], 'Default npm task selected: npm: serve');
+    assert.equal(enHarness.messages.info[0], 'Default npm task selected: serve');
     enHarness.dispose();
 
     const zhHarness = createHarness({
@@ -1094,7 +1096,7 @@ test('运行时文案支持英文默认与中文 zh-cn', async () => {
         locale: 'zh-cn'
     });
     await configureTask(zhHarness, 'serve');
-    assert.equal(zhHarness.messages.info[0], '已选择默认 npm 任务：npm: serve');
+    assert.equal(zhHarness.messages.info[0], '已选择默认 npm 任务：serve');
 
     zhHarness.setPickHandler(() => undefined);
     await zhHarness.runCommand('nodeTaskRunner.configure');
