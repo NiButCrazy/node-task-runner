@@ -1,14 +1,26 @@
 # Node Task Runner
 
 <p align="center">
-  <img src="assets/logo.png" alt="Node Task Runner" width="160" />
+  <img src="https://raw.githubusercontent.com/NiButCrazy/node-task-runner/master/assets/logo.png" alt="Node Task Runner" width="160" />
 </p>
 
 [English](https://github.com/NiButCrazy/node-task-runner/blob/master/README.md) | 简体中文
 
-[GitHub 仓库](https://github.com/NiButCrazy/node-task-runner)
-
 在 VS Code 编辑器右上角提供 npm 任务操作按钮：**启动**、**调试**、**配置**，以及运行中的**终止**、**重启**。按钮会根据任务状态自动切换，图标全部使用 VS Code 内置的 Codicon。
+
+## 截图
+
+1. **未运行状态**：编辑器右上角显示「启动」「调试」「配置」按钮。
+
+   ![未运行状态](https://raw.githubusercontent.com/NiButCrazy/node-task-runner/master/assets/snap/p1.png)
+
+2. **配置默认任务**：任务选择器标记当前配置，并展示脚本命令内容。
+
+   ![配置默认任务](https://raw.githubusercontent.com/NiButCrazy/node-task-runner/master/assets/snap/p2.png)
+
+3. **运行中状态**：任务运行时右上角切换为「终止」「重启」「配置」按钮。
+
+   ![运行中状态](https://raw.githubusercontent.com/NiButCrazy/node-task-runner/master/assets/snap/p3.png)
 
 ## 功能
 

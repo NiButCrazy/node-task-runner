@@ -1,14 +1,26 @@
 # Node Task Runner
 
 <p align="center">
-  <img src="assets/logo.png" alt="Node Task Runner" width="160" />
+  <img src="https://raw.githubusercontent.com/NiButCrazy/node-task-runner/master/assets/logo.png" alt="Node Task Runner" width="160" />
 </p>
 
 English | [简体中文](https://github.com/NiButCrazy/node-task-runner/blob/master/README.zh-CN.md)
 
-[GitHub Repository](https://github.com/NiButCrazy/node-task-runner)
-
 Provides npm task action buttons at the top-right corner of the VS Code editor title bar: **Start**, **Debug**, **Configure**, plus **Stop** and **Restart** while a task is running. Buttons switch automatically based on task state, and all icons use VS Code built-in Codicons.
+
+## Screenshots
+
+1. **Idle state** — Start, Debug, and Configure buttons in the editor title bar.
+
+   ![Idle state](https://raw.githubusercontent.com/NiButCrazy/node-task-runner/master/assets/snap/p1.png)
+
+2. **Configure default task** — task picker showing the current selection and script command.
+
+   ![Configure default task](https://raw.githubusercontent.com/NiButCrazy/node-task-runner/master/assets/snap/p2.png)
+
+3. **Running state** — Stop and Restart buttons while the task is running in the terminal.
+
+   ![Running state](https://raw.githubusercontent.com/NiButCrazy/node-task-runner/master/assets/snap/p3.png)
 
 ## Features
 
