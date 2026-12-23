@@ -4,55 +4,60 @@
   <img src="assets/logo.png" alt="Node Task Runner" width="160" />
 </p>
 
-在 VS Code 编辑器右上角提供 npm 任务操作按钮：**启动**、**调试**、**配置**，以及运行中的**终止**、**重启**。按钮会根据任务状态自动切换，图标全部使用 VS Code 内置的 Codicon。
+English | [简体中文](https://github.com/NiButCrazy/node-task-runner/blob/master/README.zh-CN.md)
 
-## 功能
+[GitHub Repository](https://github.com/NiButCrazy/node-task-runner)
 
-- **状态响应式按钮**（位于编辑器标题栏右上角）
-  - 默认隐藏；只有检测到工作区存在 npm 相关任务时才显示按钮，非 npm 项目或无任务时不显示。
-  - 没有任务运行时：显示「启动」（`$(play)`）、「调试」（`$(debug-alt)`）、「配置」（`$(gear)`）。
-  - 有任务运行（普通或调试模式）时：自动切换为「终止」（`$(debug-stop)`）、「重启」（`$(debug-restart)`）、「配置」（`$(gear)`）。
-  - 监听 `package.json`、工作区文件夹及 `npm.autoDetect` / `npm.exclude` 配置变化，动态刷新按钮显隐。
-  - 通过命令面板（`Tasks: Run Task`）等其它入口启动或结束 npm 任务时，按钮状态同样会同步更新。
-- **配置**：选择默认启动的 npm 任务，选择结果按工作区保存在 `workspaceState` 中。配置按钮的列表中会用勾选图标标记当前配置，并在下方展示与 VS Code 原版任务列表一致的脚本命令内容（`task.detail`）。
-- **启动**：只启动配置所选择的 npm 任务；如果尚未配置（或配置的任务已不存在），会先弹出选择器引导配置，再启动目标任务。直接调用 VS Code 内置的 `vscode.tasks.fetchTasks({ type: 'npm' })` 获取 npm 任务，不读取或解析 `package.json`。
-- **调试**：直接复用 VS Code 内置 npm 任务已构造好的 `task.execution` 命令（如 `pnpm run <script>`、`yarn run <script>`、`node --run <script>`、`pnpm install` 等，与普通启动完全一致），在 VS Code 内置的 **JavaScript 调试终端**（`extension.js-debug.createDebuggerTerminal`）中运行，无需自定义 Node 调试配置，也不会硬编码包管理器。调试运行期间同样可以通过「终止」和「重启」控制。
-- **终止**：普通任务调用任务执行实例的 `terminate()`；调试模式关闭对应的 JavaScript 调试终端以结束进程。
-- **重启**：等待旧实例真正结束后，再以相同模式（普通 / 调试）重新启动；如果终止超时（普通任务默认 10 秒）会取消重启并给出提示，避免端口占用等问题。
-- **多任务 / 多根工作区**：同时存在多个运行中的任务或调试会话时，终止与重启会先让你选择目标，并在选择器中显示所属工作区目录、运行模式及对应命令。
-- 内置的 `npm: install` 任务会排在用户脚本之后，默认列表中优先展示用户脚本。
+Provides npm task action buttons at the top-right corner of the VS Code editor title bar: **Start**, **Debug**, **Configure**, plus **Stop** and **Restart** while a task is running. Buttons switch automatically based on task state, and all icons use VS Code built-in Codicons.
 
-## 使用
+## Features
 
-1. 用 VS Code 打开包含 `package.json` 的工作区。
-2. 编辑器右上角会出现「启动」「调试」「配置」按钮。
-3. 点击「配置」选择默认任务（也可以直接点击「启动」，按提示选择一次即可）。
-4. 点击「启动」直接运行默认任务；点击「调试」在 JavaScript 调试终端中运行默认任务。
-5. 任务运行期间，右上角变为「终止」「重启」「配置」按钮。
+- **State-aware buttons** (top-right of the editor title bar)
+  - Hidden by default; buttons only appear when npm-related tasks are detected in the workspace, so non-npm projects or workspaces without tasks stay clean.
+  - When idle: **Start** (`$(play)`), **Debug** (`$(debug-alt)`), **Configure** (`$(gear)`).
+  - When a task is running (normal or debug mode): switches to **Stop** (`$(debug-stop)`), **Restart** (`$(debug-restart)`), **Configure** (`$(gear)`).
+  - Watches `package.json`, workspace folders, and `npm.autoDetect` / `npm.exclude` configuration changes to refresh button visibility dynamically.
+  - Task state also stays in sync when npm tasks are started or finished from other entry points such as the command palette (`Tasks: Run Task`).
+- **Configure**: Selects the default npm task to start. The selection is stored per workspace in `workspaceState`. The picker marks the current selection with a check icon and shows the script command content (`task.detail`) just like VS Code's built-in task list.
+- **Start**: Runs only the configured default npm task. If nothing is configured (or the configured task no longer exists), it prompts you to choose one first. Tasks come directly from VS Code's built-in `vscode.tasks.fetchTasks({ type: 'npm' })` provider; the extension does not read or parse `package.json`.
+- **Debug**: Reuses the exact command already built by VS Code's built-in npm task provider in `task.execution` (for example `pnpm run <script>`, `yarn run <script>`, `node --run <script>`, or `pnpm install` — identical to normal start) and runs it in VS Code's built-in **JavaScript Debug Terminal** (`extension.js-debug.createDebuggerTerminal`). No custom Node debug configuration is needed, and no package manager is hardcoded. Debug runs can also be stopped and restarted with the same buttons.
+- **Stop**: Calls `terminate()` on a normal task execution; in debug mode, closes the corresponding JavaScript Debug Terminal to end the process.
+- **Restart**: Waits for the old instance to finish before starting again in the same mode (normal or debug). If termination times out (10 seconds for normal tasks), restart is cancelled with a warning to avoid issues such as occupied ports.
+- **Multiple tasks / multi-root workspaces**: When several tasks or debug runs are active, Stop and Restart let you pick the target and show its workspace folder, mode, and command in the picker.
+- The built-in `npm: install` task is placed after user scripts so user scripts appear first by default.
 
-也可以通过命令面板执行：
+## Usage
 
-- `Node Task Runner: 启动任务`
-- `Node Task Runner: 调试任务`
-- `Node Task Runner: 终止任务`
-- `Node Task Runner: 重启任务`
-- `Node Task Runner: 配置默认任务`
+1. Open a workspace containing `package.json` in VS Code.
+2. **Start**, **Debug**, and **Configure** buttons appear at the top-right of the editor.
+3. Click **Configure** to select the default task (or click **Start** directly and choose when prompted).
+4. Click **Start** to run the default task normally, or **Debug** to run it in the JavaScript Debug Terminal.
+5. While the task is running, the top-right buttons switch to **Stop**, **Restart**, and **Configure**.
 
-## 开发
+You can also run these commands from the command palette:
+
+- `Node Task Runner: Start Task`
+- `Node Task Runner: Debug Task`
+- `Node Task Runner: Stop Task`
+- `Node Task Runner: Restart Task`
+- `Node Task Runner: Configure Default Task`
+
+## Development
 
 ```bash
 npm install
-npm run compile      # 编译到 out/
-npm test             # 运行逻辑单元测试（模拟 vscode API）
-npm run test:integration  # 在真实 VS Code 中运行集成测试（需要本机已安装 VS Code）
-npm run package      # 打包生成 .vsix
+npm run compile      # Compile to out/
+npm test             # Run logic unit tests (with a mocked vscode API)
+npm run test:integration  # Run integration tests in real VS Code (requires local VS Code)
+npm run package      # Package a .vsix
 ```
 
-`test:integration` 默认使用 `%LOCALAPPDATA%\Programs\Microsoft VS Code\Code.exe`，可通过环境变量 `VSCODE_EXECUTABLE_PATH` 指定其它路径。
+`test:integration` uses `%LOCALAPPDATA%\Programs\Microsoft VS Code\Code.exe` by default. Set the `VSCODE_EXECUTABLE_PATH` environment variable to use another path.
 
-## 实现说明
+## Implementation Notes
 
-- 入口：`src/extension.ts`
-- 图标：`assets/logo.png`（同时作为 VSIX 扩展图标与 README 图标）
-- 菜单贡献：`package.json` 的 `contributes.menus["editor/title"]`，通过上下文键 `nodeTaskRunner.running` 控制按钮显隐。
-- 任务状态来自 `vscode.tasks.onDidStartTask` / `onDidEndTask` 与 `vscode.debug.onDidStartDebugSession` / `onDidTerminateDebugSession`（调试终端内为 `type: 'node-terminal'` 且无父会话的根会话），并结合 `vscode.window.onDidOpenTerminal` / `onDidCloseTerminal` 跟踪调试终端；命令执行前会用 `vscode.tasks.taskExecutions` 校准。
+- Entry point: `src/extension.ts`
+- Icon: `assets/logo.png` (used as both the VSIX extension icon and the README image)
+- Menu contributions: `contributes.menus["editor/title"]` in `package.json`, controlled by the context keys `nodeTaskRunner.running` and `nodeTaskRunner.hasTasks`.
+- Localization: English by default with Simplified Chinese bundled; command/description strings use `package.nls.json` and `package.nls.zh-cn.json`, and runtime messages use `vscode.l10n` with `l10n/bundle.l10n*.json`.
+- Task state comes from `vscode.tasks.onDidStartTask` / `onDidEndTask` and `vscode.debug.onDidStartDebugSession` / `onDidTerminateDebugSession` (the root `node-terminal` session without a parent inside the debug terminal), together with `vscode.window.onDidOpenTerminal` / `onDidCloseTerminal` to track the debug terminal. Before running commands, state is reconciled against `vscode.tasks.taskExecutions`.

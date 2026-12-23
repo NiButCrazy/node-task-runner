@@ -288,13 +288,13 @@ class NpmTaskController implements vscode.Disposable {
         }
 
         const selectedKey = this.context.workspaceState.get<string>(SELECTED_TASK_KEY);
-        const task = await this.pickTask(tasks, '选择默认启动的 npm 任务', selectedKey);
+        const task = await this.pickTask(tasks, vscode.l10n.t('Select the default npm task to start'), selectedKey);
         if (!task) {
             return;
         }
 
         await this.saveSelectedTask(task);
-        void vscode.window.showInformationMessage(`已选择默认 npm 任务：${getTaskLabel(task)}`);
+        void vscode.window.showInformationMessage(vscode.l10n.t('Default npm task selected: {0}', getTaskLabel(task)));
     }
 
     /** 启动：只启动配置所选择的 npm 任务（未配置时先引导选择） */
@@ -316,7 +316,7 @@ class NpmTaskController implements vscode.Disposable {
     /** 调试：在 VS Code 内置的 JavaScript 调试终端中运行配置任务的正常命令 */
     private async debug(): Promise<void> {
         if (this.hasRunningTargets()) {
-            void vscode.window.showInformationMessage('已有 npm 任务正在运行，请先终止后再启动调试。');
+            void vscode.window.showInformationMessage(vscode.l10n.t('An npm task is already running. Stop it before starting debug.'));
             return;
         }
 
@@ -337,11 +337,11 @@ class NpmTaskController implements vscode.Disposable {
     /** 终止：终止正在运行的 npm 任务或调试终端中的任务 */
     private async stop(): Promise<void> {
         if (this.restarting.size > 0) {
-            void vscode.window.showInformationMessage('npm 任务正在重启中，请稍候…');
+            void vscode.window.showInformationMessage(vscode.l10n.t('npm tasks are restarting. Please wait…'));
             return;
         }
 
-        const target = await this.pickRunningTarget('选择要终止的 npm 任务', 'debug-stop');
+        const target = await this.pickRunningTarget(vscode.l10n.t('Select the npm task to stop'), 'debug-stop');
         if (!target) {
             return;
         }
@@ -350,7 +350,7 @@ class NpmTaskController implements vscode.Disposable {
             try {
                 target.execution.terminate();
             } catch (error) {
-                void vscode.window.showErrorMessage(`终止 npm 任务“${getTaskLabel(target.task)}”失败：${getErrorMessage(error)}`);
+                void vscode.window.showErrorMessage(vscode.l10n.t('Failed to stop npm task "{0}": {1}', getTaskLabel(target.task), getErrorMessage(error)));
             }
             return;
         }
@@ -361,11 +361,11 @@ class NpmTaskController implements vscode.Disposable {
     /** 重启：先终止正在运行的任务，结束后以相同模式重新启动 */
     private async restart(): Promise<void> {
         if (this.restarting.size > 0) {
-            void vscode.window.showInformationMessage('npm 任务正在重启中，请稍候…');
+            void vscode.window.showInformationMessage(vscode.l10n.t('npm tasks are restarting. Please wait…'));
             return;
         }
 
-        const target = await this.pickRunningTarget('选择要重启的 npm 任务', 'debug-restart');
+        const target = await this.pickRunningTarget(vscode.l10n.t('Select the npm task to restart'), 'debug-restart');
         if (!target) {
             return;
         }
@@ -389,10 +389,10 @@ class NpmTaskController implements vscode.Disposable {
             if (configured) {
                 return configured;
             }
-            void vscode.window.showWarningMessage('之前选择的 npm 任务已不存在，请重新选择默认任务。');
+            void vscode.window.showWarningMessage(vscode.l10n.t('The previously selected npm task no longer exists. Please select a default task again.'));
         }
 
-        const task = await this.pickTask(tasks, '选择默认启动的 npm 任务', selectedKey);
+        const task = await this.pickTask(tasks, vscode.l10n.t('Select the default npm task to start'), selectedKey);
         if (!task) {
             return undefined;
         }
@@ -412,7 +412,7 @@ class NpmTaskController implements vscode.Disposable {
         try {
             await vscode.tasks.executeTask(task);
         } catch (error) {
-            void vscode.window.showErrorMessage(`启动 npm 任务“${getTaskLabel(task)}”失败：${getErrorMessage(error)}`);
+            void vscode.window.showErrorMessage(vscode.l10n.t('Failed to start npm task "{0}": {1}', getTaskLabel(task), getErrorMessage(error)));
         }
     }
 
@@ -435,14 +435,16 @@ class NpmTaskController implements vscode.Disposable {
             const didEnd = await ended;
             if (!didEnd) {
                 this.reconcileTracked();
-                const detail = terminateError ? `（${getErrorMessage(terminateError)}）` : '';
-                void vscode.window.showWarningMessage(`终止 npm 任务“${getTaskLabel(task)}”超时${detail}，已取消重启。`);
+                const message = terminateError
+                    ? vscode.l10n.t('Timed out stopping npm task "{0}" ({1}). Restart cancelled.', getTaskLabel(task), getErrorMessage(terminateError))
+                    : vscode.l10n.t('Timed out stopping npm task "{0}". Restart cancelled.', getTaskLabel(task));
+                void vscode.window.showWarningMessage(message);
                 return;
             }
 
             await vscode.tasks.executeTask(task);
         } catch (error) {
-            void vscode.window.showErrorMessage(`重启 npm 任务“${getTaskLabel(task)}”失败：${getErrorMessage(error)}`);
+            void vscode.window.showErrorMessage(vscode.l10n.t('Failed to restart npm task "{0}": {1}', getTaskLabel(task), getErrorMessage(error)));
         } finally {
             this.restarting.delete(execution);
             this.updateContext();
@@ -460,13 +462,13 @@ class NpmTaskController implements vscode.Disposable {
 
         const folder = getWorkspaceFolder(task);
         if (!folder) {
-            void vscode.window.showErrorMessage(`无法确定 npm 任务“${getTaskLabel(task)}”所属的工作区。`);
+            void vscode.window.showErrorMessage(vscode.l10n.t('Unable to determine the workspace folder for npm task "{0}".', getTaskLabel(task)));
             return;
         }
 
         const command = getTaskCommand(task);
         if (!command) {
-            void vscode.window.showErrorMessage(`无法读取 npm 任务“${getTaskLabel(task)}”的运行命令。`);
+            void vscode.window.showErrorMessage(vscode.l10n.t('Unable to read the run command for npm task "{0}".', getTaskLabel(task)));
             return;
         }
 
@@ -488,7 +490,7 @@ class NpmTaskController implements vscode.Disposable {
                 await vscode.commands.executeCommand(CREATE_DEBUG_TERMINAL_COMMAND, command, folder, { cwd });
             } catch (error) {
                 this.clearDebugRun(run);
-                void vscode.window.showErrorMessage(`启动调试任务“${getTaskLabel(task)}”失败：${getErrorMessage(error)}`);
+                void vscode.window.showErrorMessage(vscode.l10n.t('Failed to start debug task "{0}": {1}', getTaskLabel(task), getErrorMessage(error)));
                 return;
             }
 
@@ -539,14 +541,14 @@ class NpmTaskController implements vscode.Disposable {
             if (ended) {
                 const didEnd = await ended;
                 if (!didEnd) {
-                    void vscode.window.showWarningMessage(`终止调试任务“${getTaskLabel(run.task)}”超时，已取消重启。`);
+                    void vscode.window.showWarningMessage(vscode.l10n.t('Timed out stopping debug task "{0}". Restart cancelled.', getTaskLabel(run.task)));
                     return;
                 }
             }
 
             await this.startDebugTerminal(run.task);
         } catch (error) {
-            void vscode.window.showErrorMessage(`重启调试任务“${getTaskLabel(run.task)}”失败：${getErrorMessage(error)}`);
+            void vscode.window.showErrorMessage(vscode.l10n.t('Failed to restart debug task "{0}": {1}', getTaskLabel(run.task), getErrorMessage(error)));
         } finally {
             this.restarting.delete(run);
             this.updateContext();
@@ -592,7 +594,7 @@ class NpmTaskController implements vscode.Disposable {
                 descriptionParts.push(scope);
             }
             if (isCurrent) {
-                descriptionParts.push('当前配置');
+                descriptionParts.push(vscode.l10n.t('Current configuration'));
             }
             return {
                 label: getTaskLabel(task),
@@ -616,7 +618,7 @@ class NpmTaskController implements vscode.Disposable {
         const targets = this.getRunningTargets();
 
         if (targets.length === 0) {
-            void vscode.window.showInformationMessage('当前没有正在运行的 npm 任务。');
+            void vscode.window.showInformationMessage(vscode.l10n.t('There are no npm tasks currently running.'));
             return undefined;
         }
 
@@ -631,10 +633,10 @@ class NpmTaskController implements vscode.Disposable {
                 descriptionParts.push(scope);
             }
             if (target.kind === 'debug') {
-                descriptionParts.push('调试模式');
+                descriptionParts.push(vscode.l10n.t('Debug mode'));
             }
             return {
-                label: target.kind === 'debug' ? `${getTaskLabel(target.task)}（调试）` : getTaskLabel(target.task),
+                label: target.kind === 'debug' ? vscode.l10n.t('{0} (Debug)', getTaskLabel(target.task)) : getTaskLabel(target.task),
                 description: descriptionParts.length > 0 ? descriptionParts.join(' · ') : undefined,
                 detail: getTaskDetail(target.task),
                 iconPath: new vscode.ThemeIcon(target.kind === 'debug' ? 'debug-alt' : icon),
@@ -656,7 +658,7 @@ class NpmTaskController implements vscode.Disposable {
 // -------------------------------------------------------------------------
 
 function showNoTasksWarning(): void {
-    void vscode.window.showWarningMessage('未找到 npm 任务，请确认当前工作区的 package.json 中定义了 scripts。');
+    void vscode.window.showWarningMessage(vscode.l10n.t("No npm tasks found. Make sure the current workspace's package.json defines scripts."));
 }
 
 function isNpmTask(task: vscode.Task): boolean {

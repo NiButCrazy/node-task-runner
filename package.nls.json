@@ -1,0 +1,9 @@
+{
+  "displayName": "Node Task Runner",
+  "description": "Start, stop, restart and debug npm tasks from the editor title bar, with live task state.",
+  "command.start": "Start Task",
+  "command.debug": "Debug Task",
+  "command.stop": "Stop Task",
+  "command.restart": "Restart Task",
+  "command.configure": "Configure Default Task"
+}

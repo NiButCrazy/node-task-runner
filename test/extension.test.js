@@ -1,9 +1,12 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const Module = require('node:module');
 const path = require('node:path');
 
 const EXTENSION_PATH = path.join(__dirname, '..', 'out', 'extension.js');
+const EN_BUNDLE = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'l10n', 'bundle.l10n.json'), 'utf8'));
+const ZH_BUNDLE = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'l10n', 'bundle.l10n.zh-cn.json'), 'utf8'));
 const originalLoad = Module._load;
 
 Module._load = function (request, parent, isMain) {
@@ -282,6 +285,22 @@ function createHarness(options = {}) {
             constructor(id) {
                 this.id = id;
             }
+        },
+        l10n: {
+            t(message, ...args) {
+                const bundle = options.locale === 'zh-cn' ? ZH_BUNDLE : EN_BUNDLE;
+                let result = bundle[message] ?? message;
+                if (args.length === 1 && args[0] && typeof args[0] === 'object' && !Array.isArray(args[0])) {
+                    for (const [key, value] of Object.entries(args[0])) {
+                        result = result.split(`{${key}}`).join(String(value));
+                    }
+                } else {
+                    args.forEach((value, index) => {
+                        result = result.split(`{${index}}`).join(String(value));
+                    });
+                }
+                return result;
+            }
         }
     };
 
@@ -529,7 +548,7 @@ test('配置命令保存默认任务但不启动任务', async () => {
     assert.equal(harness.taskExecutions.length, 0);
     assert.equal(harness.isRunning(), false);
     assert.equal(harness.workspaceStateData.size, 1);
-    assert.match(harness.messages.info[0], /已选择默认 npm 任务/);
+    assert.match(harness.messages.info[0], /Default npm task selected/);
     assert.match(harness.messages.info[0], /build/);
 
     harness.dispose();
@@ -582,7 +601,7 @@ test('默认任务已不存在时提示并重新选择', async () => {
     });
     await harness.runCommand('nodeTaskRunner.start');
     assert.equal(harness.messages.warning.length, 1);
-    assert.match(harness.messages.warning[0], /已不存在/);
+    assert.match(harness.messages.warning[0], /no longer exists/);
     assert.equal(harness.taskExecutions.length, 1);
     assert.equal(harness.taskExecutions[0].task, dev);
 
@@ -622,7 +641,7 @@ test('没有 npm 任务时给出警告且不执行任何任务', async () => {
     await harness.runCommand('nodeTaskRunner.start');
     assert.equal(harness.taskExecutions.length, 0);
     assert.equal(harness.messages.warning.length, 1);
-    assert.match(harness.messages.warning[0], /未找到 npm 任务/);
+    assert.match(harness.messages.warning[0], /No npm tasks found/);
     harness.dispose();
 });
 
@@ -707,7 +726,7 @@ test('空闲时终止或重启只提示信息，不抛错', async () => {
     await harness.runCommand('nodeTaskRunner.restart');
 
     assert.equal(harness.messages.info.length, 2);
-    assert.match(harness.messages.info[0], /没有正在运行/);
+    assert.match(harness.messages.info[0], /no npm tasks currently running/);
     assert.equal(harness.taskExecutions.length, 0);
 
     harness.dispose();
@@ -875,7 +894,7 @@ test('已有任务运行时不允许通过调试命令重复启动', async () =>
     await harness.runCommand('nodeTaskRunner.debug');
     assert.equal(harness.debugTerminalCalls.length, 0);
     assert.equal(harness.messages.info.length, 2);
-    assert.match(harness.messages.info[harness.messages.info.length - 1], /已有 npm 任务正在运行/);
+    assert.match(harness.messages.info[harness.messages.info.length - 1], /already running/);
 
     harness.dispose();
 });
@@ -895,7 +914,7 @@ test('创建 JavaScript 调试终端失败时给出错误提示且上下文保�
 
     await harness.runCommand('nodeTaskRunner.debug');
     assert.equal(harness.messages.error.length, 1);
-    assert.match(harness.messages.error[0], /启动调试任务/);
+    assert.match(harness.messages.error[0], /Failed to start debug task/);
     assert.equal(harness.isRunning(), false);
 
     harness.dispose();
@@ -1037,9 +1056,51 @@ test('内置任务缺少执行命令时调试给出错误提示且不启动调�
 
     await harness.runCommand('nodeTaskRunner.debug');
     assert.equal(harness.messages.error.length, 1);
-    assert.match(harness.messages.error[0], /无法读取 npm 任务/);
+    assert.match(harness.messages.error[0], /Unable to read the run command/);
     assert.equal(harness.debugTerminalCalls.length, 0);
     assert.equal(harness.isRunning(), false);
 
     harness.dispose();
+});
+
+test('package.nls 与 l10n bundle 中英文键一致', () => {
+    const root = path.join(__dirname, '..');
+    const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+    const nlsEn = JSON.parse(fs.readFileSync(path.join(root, 'package.nls.json'), 'utf8'));
+    const nlsZh = JSON.parse(fs.readFileSync(path.join(root, 'package.nls.zh-cn.json'), 'utf8'));
+
+    assert.equal(pkg.l10n, './l10n');
+    assert.equal(pkg.displayName, '%displayName%');
+    assert.equal(pkg.description, '%description%');
+    assert.deepEqual(Object.keys(nlsEn).sort(), Object.keys(nlsZh).sort());
+    assert.deepEqual(Object.keys(EN_BUNDLE).sort(), Object.keys(ZH_BUNDLE).sort());
+
+    for (const command of pkg.contributes.commands) {
+        const match = /^%(.+)%$/.exec(command.title);
+        assert.ok(match, `command ${command.command} title should use %key%`);
+        assert.ok(match[1] in nlsEn, `missing package.nls.json key ${match[1]}`);
+        assert.ok(match[1] in nlsZh, `missing package.nls.zh-cn.json key ${match[1]}`);
+    }
+});
+
+test('运行时文案支持英文默认与中文 zh-cn', async () => {
+    const enHarness = createHarness({ tasks: [createTask('serve')] });
+    await configureTask(enHarness, 'serve');
+    assert.equal(enHarness.messages.info[0], 'Default npm task selected: npm: serve');
+    enHarness.dispose();
+
+    const zhHarness = createHarness({
+        tasks: [createTask('serve'), createTask('build')],
+        locale: 'zh-cn'
+    });
+    await configureTask(zhHarness, 'serve');
+    assert.equal(zhHarness.messages.info[0], '已选择默认 npm 任务：npm: serve');
+
+    zhHarness.setPickHandler(() => undefined);
+    await zhHarness.runCommand('nodeTaskRunner.configure');
+    const items = zhHarness.pickCalls[zhHarness.pickCalls.length - 1].items;
+    const serveItem = items.find(item => item.label.includes('serve'));
+    assert.match(serveItem.description, /当前配置/);
+
+    zhHarness.dispose();
 });

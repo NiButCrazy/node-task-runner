@@ -1,0 +1,9 @@
+{
+  "displayName": "Node Task Runner",
+  "description": "一键启动、调试、终止、重启 npm 任务，并实时响应任务状态",
+  "command.start": "启动任务",
+  "command.debug": "调试任务",
+  "command.stop": "终止任务",
+  "command.restart": "重启任务",
+  "command.configure": "配置默认任务"
+}

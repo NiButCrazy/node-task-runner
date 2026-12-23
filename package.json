@@ -1,11 +1,20 @@
 {
   "name": "node-task-runner",
-  "displayName": "Node Task Runner",
-  "description": "在编辑器右上角一键启动、终止、重启 npm 任务，并实时响应任务状态",
+  "displayName": "%displayName%",
+  "description": "%description%",
   "version": "1.0.0",
   "publisher": "NiButCrazy",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NiButCrazy/node-task-runner.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NiButCrazy/node-task-runner/issues"
+  },
+  "homepage": "https://github.com/NiButCrazy/node-task-runner#readme",
   "icon": "assets/logo.png",
+  "l10n": "./l10n",
   "engines": {
     "vscode": "^1.85.0"
   },
@@ -28,31 +37,31 @@
       {
         "command": "nodeTaskRunner.start",
         "category": "Node Task Runner",
-        "title": "启动任务",
+        "title": "%command.start%",
         "icon": "$(play)"
       },
       {
         "command": "nodeTaskRunner.debug",
         "category": "Node Task Runner",
-        "title": "调试任务",
+        "title": "%command.debug%",
         "icon": "$(debug-alt)"
       },
       {
         "command": "nodeTaskRunner.stop",
         "category": "Node Task Runner",
-        "title": "终止任务",
+        "title": "%command.stop%",
         "icon": "$(debug-stop)"
       },
       {
         "command": "nodeTaskRunner.restart",
         "category": "Node Task Runner",
-        "title": "重启任务",
+        "title": "%command.restart%",
         "icon": "$(debug-restart)"
       },
       {
         "command": "nodeTaskRunner.configure",
         "category": "Node Task Runner",
-        "title": "配置默认任务",
+        "title": "%command.configure%",
         "icon": "$(gear)"
       }
     ],
@@ -92,7 +101,7 @@
     "watch": "tsc -watch -p ./",
     "test": "npm run compile && node --test test/extension.test.js",
     "test:integration": "npm run compile && node test/integration/runTest.js",
-    "package": "vsce package --allow-missing-repository --no-rewrite-relative-links"
+    "package": "vsce package --no-rewrite-relative-links"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
