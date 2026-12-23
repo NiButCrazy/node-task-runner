@@ -1,0 +1,81 @@
+{
+  "name": "node-task-runner",
+  "displayName": "Node Task Runner",
+  "description": "在编辑器右上角一键启动、终止、重启 npm 任务，并实时响应任务状态",
+  "version": "1.0.0",
+  "publisher": "NiButCrazy",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "npm",
+    "task",
+    "runner",
+    "script",
+    "node"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "nodeTaskRunner.start",
+        "category": "Node Task Runner",
+        "title": "启动 npm 任务",
+        "icon": "$(play)"
+      },
+      {
+        "command": "nodeTaskRunner.stop",
+        "category": "Node Task Runner",
+        "title": "终止 npm 任务",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "nodeTaskRunner.restart",
+        "category": "Node Task Runner",
+        "title": "重启 npm 任务",
+        "icon": "$(debug-restart)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "nodeTaskRunner.start",
+          "when": "workspaceFolderCount > 0 && !nodeTaskRunner.running",
+          "group": "navigation@1"
+        },
+        {
+          "command": "nodeTaskRunner.stop",
+          "when": "workspaceFolderCount > 0 && nodeTaskRunner.running",
+          "group": "navigation@1"
+        },
+        {
+          "command": "nodeTaskRunner.restart",
+          "when": "workspaceFolderCount > 0 && nodeTaskRunner.running",
+          "group": "navigation@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test test/extension.test.js",
+    "test:integration": "npm run compile && node test/integration/runTest.js",
+    "package": "vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^3.6.0",
+    "typescript": "^5.9.3"
+  }
+}
