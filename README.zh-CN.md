@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/NiButCrazy/node-task-runner/blob/master/README.md">English</a>
+  <a href="https://github.com/NiButCrazy/node-task-runner/blob/master/README.md">English</a> | 简体中文
 </p>
 
 <p align="center">
