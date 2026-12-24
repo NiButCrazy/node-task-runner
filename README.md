@@ -69,7 +69,7 @@ npm run package      # Package a .vsix
 ## Implementation Notes
 
 - Entry point: `src/extension.ts`
-- Icon: `assets/logo.png` (used as both the VSIX extension icon and the README image)
+- Icon: `assets/icon.png` is the 128×128 VSIX extension icon, generated from `assets/logo.png`; `assets/logo.png` is used in the README
 - Menu contributions: `contributes.menus["editor/title"]` in `package.json`, controlled by the context keys `nodeTaskRunner.running` and `nodeTaskRunner.hasTasks`.
 - Localization: English by default with Simplified Chinese bundled; command/description strings use `package.nls.json` and `package.nls.zh-cn.json`, and runtime messages use `vscode.l10n` with `l10n/bundle.l10n*.json`.
 - Task state comes from `vscode.tasks.onDidStartTask` / `onDidEndTask` and `vscode.debug.onDidStartDebugSession` / `onDidTerminateDebugSession` (the root `node-terminal` session without a parent inside the debug terminal), together with `vscode.window.onDidOpenTerminal` / `onDidCloseTerminal` to track the debug terminal. Before running commands, state is reconciled against `vscode.tasks.taskExecutions`.

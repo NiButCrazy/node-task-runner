@@ -69,7 +69,7 @@ npm run package      # 打包生成 .vsix
 ## 实现说明
 
 - 入口：`src/extension.ts`
-- 图标：`assets/logo.png`（同时作为 VSIX 扩展图标与 README 图标）
+- 图标：`assets/icon.png` 为 128×128 的 VSIX 扩展图标（由 `assets/logo.png` 缩放生成），`assets/logo.png` 用于 README 展示
 - 菜单贡献：`package.json` 的 `contributes.menus["editor/title"]`，通过上下文键 `nodeTaskRunner.running` 与 `nodeTaskRunner.hasTasks` 控制按钮显隐。
 - 多语言：默认英文，内置简体中文；命令/描述使用 `package.nls.json` 与 `package.nls.zh-cn.json`，运行时提示使用 `vscode.l10n` 与 `l10n/bundle.l10n*.json`。
 - 任务状态来自 `vscode.tasks.onDidStartTask` / `onDidEndTask` 与 `vscode.debug.onDidStartDebugSession` / `onDidTerminateDebugSession`（调试终端内为 `type: 'node-terminal'` 且无父会话的根会话），并结合 `vscode.window.onDidOpenTerminal` / `onDidCloseTerminal` 跟踪调试终端；命令执行前会用 `vscode.tasks.taskExecutions` 校准。

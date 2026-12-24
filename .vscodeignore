@@ -3,6 +3,7 @@
 src/**
 test/**
 assets/snap/**
+assets/logo.png
 node_modules/**
 tsconfig.json
 *.vsix

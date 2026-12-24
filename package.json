@@ -13,7 +13,7 @@
     "url": "https://github.com/NiButCrazy/node-task-runner/issues"
   },
   "homepage": "https://github.com/NiButCrazy/node-task-runner#readme",
-  "icon": "assets/logo.png",
+  "icon": "assets/icon.png",
   "l10n": "./l10n",
   "engines": {
     "vscode": "^1.85.0"
