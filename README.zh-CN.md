@@ -4,9 +4,15 @@
   <img src="https://raw.githubusercontent.com/NiButCrazy/node-task-runner/master/assets/logo.png" alt="Node Task Runner" width="160" />
 </p>
 
-[English](https://github.com/NiButCrazy/node-task-runner/blob/master/README.md) | 简体中文
+<p align="center">
+  <a href="https://github.com/NiButCrazy/node-task-runner/blob/master/README.md">English</a> | <a href="https://github.com/NiButCrazy/node-task-runner/blob/master/README.zh-CN.md">简体中文</a>
+</p>
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://marketplace.visualstudio.com/items?itemName=NiButCrazy.node-task-runner)
+<p align="center">
+  <a href="https://marketplace.visualstudio.com/items?itemName=NiButCrazy.node-task-runner">
+    <img src="https://img.shields.io/badge/version-1.0.0-blue.svg" alt="Version" />
+  </a>
+</p>
 
 在 VS Code 编辑器右上角提供 npm 任务操作按钮：**启动**、**调试**、**配置**，以及运行中的**终止**、**重启**。按钮会根据任务状态自动切换，图标全部使用 VS Code 内置的 Codicon。
 

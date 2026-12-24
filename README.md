@@ -4,9 +4,15 @@
   <img src="https://raw.githubusercontent.com/NiButCrazy/node-task-runner/master/assets/logo.png" alt="Node Task Runner" width="160" />
 </p>
 
-English | [简体中文](https://github.com/NiButCrazy/node-task-runner/blob/master/README.zh-CN.md)
+<p align="center">
+  <a href="https://github.com/NiButCrazy/node-task-runner/blob/master/README.md">English</a> | <a href="https://github.com/NiButCrazy/node-task-runner/blob/master/README.zh-CN.md">简体中文</a>
+</p>
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://marketplace.visualstudio.com/items?itemName=NiButCrazy.node-task-runner)
+<p align="center">
+  <a href="https://marketplace.visualstudio.com/items?itemName=NiButCrazy.node-task-runner">
+    <img src="https://img.shields.io/badge/version-1.0.0-blue.svg" alt="Version" />
+  </a>
+</p>
 
 Provides npm task action buttons at the top-right corner of the VS Code editor title bar: **Start**, **Debug**, **Configure**, plus **Stop** and **Restart** while a task is running. Buttons switch automatically based on task state, and all icons use VS Code built-in Codicons.
 
