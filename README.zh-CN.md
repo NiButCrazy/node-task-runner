@@ -6,6 +6,8 @@
 
 [English](https://github.com/NiButCrazy/node-task-runner/blob/master/README.md) | 简体中文
 
+[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://marketplace.visualstudio.com/items?itemName=NiButCrazy.node-task-runner)
+
 在 VS Code 编辑器右上角提供 npm 任务操作按钮：**启动**、**调试**、**配置**，以及运行中的**终止**、**重启**。按钮会根据任务状态自动切换，图标全部使用 VS Code 内置的 Codicon。
 
 ## 截图
